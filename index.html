@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate | Premium Property & Renovation Services</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#eef2ff',
+                            200: '#dce4ff',
+                            300: '#c2d2ff',
+                            400: '#9bb0fb',
+                            500: '#7a94f9',
+                            600: '#4a6cf4',
+                            700: '#3451e2',
+                            900: '#1e285d',
+                        },
+                        surface: '#f6f8fb',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.05)',
+                        'card': '0 20px 40px -10px rgba(74, 108, 244, 0.15)',
+                        'glow': '0 0 20px rgba(74, 108, 244, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-pill {
+                @apply bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs px-3 py-1.5 md:px-4 rounded-full shadow-sm whitespace-nowrap;
+            }
+            .nav-link {
+                @apply text-gray-600 hover:text-brand-700 font-medium text-sm flex items-center gap-1.5 transition-colors cursor-pointer;
+            }
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+
+        body {
+            background-color: #f7f9fc;
+            background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #f7f9fc 70%);
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Custom Cursor Logic - Disabled on Touch */
+        @media (pointer: fine) {
+            body { cursor: none; }
+            .custom-cursor-dot {
+                width: 8px;
+                height: 8px;
+                background-color: #4a6cf4;
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transform: translate(-50%, -50%);
+                transition: width 0.2s, height 0.2s;
+            }
+            .custom-cursor-outline {
+                width: 40px;
+                height: 40px;
+                border: 1px solid rgba(74, 108, 244, 0.4);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            .cursor-hover .custom-cursor-dot { width: 0; height: 0; }
+            .cursor-hover .custom-cursor-outline {
+                width: 50px;
+                height: 50px;
+                background-color: rgba(74, 108, 244, 0.1);
+                border-color: #4a6cf4;
+            }
+        }
+        @media (pointer: coarse) {
+            .custom-cursor-dot, .custom-cursor-outline { display: none !important; }
+        }
+
+        /* Abstract Wavy Backgrounds */
+        .wave-bg-1 {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -20%;
+            left: -20%;
+            background: radial-gradient(ellipse at center, rgba(122, 148, 249, 0.8) 0%, rgba(155, 176, 251, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(40px);
+            transform-origin: center;
+        }
+        .wave-bg-2 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            bottom: -30%;
+            right: -30%;
+            background: radial-gradient(ellipse at center, rgba(74, 108, 244, 0.6) 0%, rgba(74, 108, 244, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(50px);
+        }
+
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        }
+        #mobile-menu.hidden-menu {
+            opacity: 0;
+            transform: translateY(-20px);
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #mobile-menu.active-menu {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor-dot hidden md:block"></div>
+    <div class="custom-cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-white/50 transition-all duration-300" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 hover-trigger group z-50 relative">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center transform group-hover:-rotate-12 transition-transform duration-300">
+                    <i class="fa-solid fa-building text-white text-sm"></i>
+                </div>
+                <span class="font-display font-bold text-xl md:text-2xl tracking-tight text-gray-900">Elevate<span class="text-brand-600">.</span></span>
+            </a>
+            
+            <!-- Desktop Center Links -->
+            <div class="hidden lg:flex items-center gap-6 bg-white border border-gray-100 rounded-full px-6 py-2.5 shadow-sm">
+                <a href="#services" class="nav-link hover-trigger">Residential</a>
+                <a href="#services" class="nav-link hover-trigger">Commercial</a>
+                <a href="#process" class="nav-link hover-trigger">Our Process</a>
+                <a href="#portfolio" class="nav-link hover-trigger">Portfolio</a>
+            </div>
+
+            <!-- Desktop Right Actions -->
+            <div class="hidden md:flex items-center gap-5">
+                <div class="flex items-center gap-2 text-gray-600 text-sm font-medium hover-trigger mr-2">
+                    <i class="fa-solid fa-phone text-brand-500"></i> (555) 123-4567
+                </div>
+                <a href="#contact" class="magnetic-btn hover-trigger bg-brand-600 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/20 inline-block">Get a Quote</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-gray-900 text-2xl hover-trigger z-50 relative p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden-menu absolute top-full left-0 w-full bg-white/95 backdrop-blur-3xl border-b border-gray-100 shadow-2xl lg:hidden flex flex-col px-6 py-8 gap-6 z-40">
+            <a href="#services" class="mobile-link text-xl font-display font-semibold text-gray-900 border-b border-gray-100 pb-4">Residential Services</a>
+            <a href="#services" class="mobile-link text-xl font-display font-semibold text-gray-900 border-b border-gray-100 pb-4">Commercial Services</a>
+            <a href="#process" class="mobile-link text-xl font-display font-semibold text-gray-900 border-b border-gray-100 pb-4">Our Process</a>
+            <a href="#portfolio" class="mobile-link text-xl font-display font-semibold text-gray-900 border-b border-gray-100 pb-4">View Portfolio</a>
+            
+            <div class="flex flex-col gap-4 mt-4">
+                <div class="flex items-center justify-center gap-2 text-gray-600 font-medium p-3 bg-gray-50 rounded-xl">
+                    <i class="fa-solid fa-phone text-brand-500"></i> (555) 123-4567
+                </div>
+                <a href="#contact" class="mobile-link w-full text-center bg-brand-600 text-white px-6 py-4 rounded-xl font-semibold shadow-lg shadow-brand-600/20">Get a Free Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Bento Grid) -->
+    <section class="pt-28 md:pt-32 pb-12 md:pb-16 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 h-auto lg:h-[650px]">
+            
+            <!-- Left Large Card -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-brand-300 via-brand-400 to-[#6d8bf4] rounded-[2rem] md:rounded-[2.5rem] p-6 lg:p-8 flex flex-col relative overflow-hidden hero-anim shadow-card group">
+                <div class="wave-bg-1 pointer-events-none parallax-bg"></div>
+                <div class="wave-bg-2 pointer-events-none"></div>
+                
+                <!-- Top Pills -->
+                <div class="flex flex-wrap gap-2 md:gap-3 relative z-10 mb-6 md:mb-8">
+                    <div class="bg-white text-brand-600 text-[10px] md:text-xs px-3 py-1.5 rounded-full font-semibold shadow-sm flex items-center gap-2 hover-trigger transform hover:scale-105 transition-transform">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span> Available Now
+                    </div>
+                    <div class="glass-pill text-[10px] md:text-xs">Deep Cleaning</div>
+                    <div class="glass-pill text-[10px] md:text-xs hidden sm:block">Full Renovation</div>
+                </div>
+
+                <div class="relative z-10 mb-6 flex-grow flex flex-col justify-center">
+                     <h2 class="font-display text-3xl sm:text-4xl lg:text-4xl font-semibold text-gray-900 leading-tight mb-3 md:mb-4">
+                        Exceptional standards for exceptional spaces.
+                    </h2>
+                    <p class="text-brand-900/80 font-medium text-xs sm:text-sm max-w-md">We ensure a spotless environment and structurally sound renovations that perfectly reflect your high standards.</p>
+                </div>
+
+                <!-- Redesigned Inner White Card (Image Showcase UI) -->
+                <div class="bg-white p-2 rounded-[1.5rem] md:rounded-[2rem] w-full mt-auto relative z-10 shadow-2xl shadow-brand-900/10 hover-trigger transform transition-all duration-500 hover:-translate-y-2">
+                    <div class="relative rounded-[1.2rem] md:rounded-[1.5rem] overflow-hidden h-40 sm:h-52 group/card">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Pristine Luxury Interior" class="w-full h-full object-cover transform scale-105 group-hover/card:scale-100 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent opacity-80 group-hover/card:opacity-100 transition-opacity"></div>
+                        
+                        <!-- Floating status badge -->
+                        <div class="absolute top-3 left-3 bg-white/20 backdrop-blur-md border border-white/30 text-white text-[10px] font-bold px-3 py-1 md:py-1.5 rounded-full flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-circle-check text-green-400"></i> Passed
+                        </div>
+                        
+                        <!-- Bottom UI Overlay -->
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 flex justify-between items-center shadow-lg transform translate-y-0 md:translate-y-2 group-hover/card:translate-y-0 transition-transform duration-500">
+                            <div>
+                                <p class="text-white font-semibold text-xs md:text-sm drop-shadow-md">Luxury Estate Handover</p>
+                                <p class="text-gray-200 text-[10px] drop-shadow-md flex items-center gap-1 mt-0.5"><i class="fa-solid fa-sparkles text-brand-300"></i> Deep Clean + Renovation</p>
+                            </div>
+                            <a href="#portfolio" class="w-8 h-8 rounded-full bg-white text-brand-600 flex items-center justify-center shadow-lg transform rotate-0 md:group-hover/card:rotate-45 transition-transform hover:bg-brand-50 shrink-0">
+                                <i class="fa-solid fa-arrow-right md:-rotate-45"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column Grid Wrapper -->
+            <div class="lg:col-span-7 flex flex-col gap-4 md:gap-6 h-full">
+                
+                <!-- Top Right Card -->
+                <div class="bg-brand-100 rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-10 lg:p-14 flex-grow relative overflow-hidden flex flex-col justify-center hero-anim shadow-soft">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMid slice">
+                        <path d="M-100,150 C150,300 350,-50 500,100 C700,250 900,0 1100,150" fill="none" stroke="white" stroke-width="4" class="opacity-60"/>
+                        <path d="M-100,250 C200,400 400,50 600,200 C800,350 1000,100 1200,250" fill="none" stroke="white" stroke-width="2" class="opacity-40 hover-parallax"/>
+                    </svg>
+
+                    <div class="relative z-10 max-w-xl">
+                        <h1 class="font-display text-[2.5rem] sm:text-5xl lg:text-[3.2rem] font-medium text-gray-900 leading-[1.1] tracking-tight mb-4 md:mb-6">
+                            Precision in Every Detail.<br class="hidden sm:block"> Excellence in Every Space.
+                        </h1>
+                        <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6 md:mb-8 max-w-lg font-medium">
+                            From high-rise window clarity to full-scale coastal renovations, we provide premium maintenance and construction solutions for the most prestigious properties.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 md:gap-4">
+                            <a href="#portfolio" class="magnetic-btn hover-trigger bg-brand-600 text-white text-center px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30">View Portfolio</a>
+                            <a href="#services" class="magnetic-btn hover-trigger bg-white/50 md:bg-brand-200/60 backdrop-blur-md text-brand-700 text-center px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-white md:hover:bg-brand-200 transition-colors border border-white/50">Explore Services</a>
+                        </div>
+                    </div>
+
+                    <!-- Floating Team Avatars to fill space -->
+                    <div class="absolute bottom-8 right-8 hidden md:flex flex-col items-end gap-3 z-10 bg-white/40 backdrop-blur-md p-3 rounded-2xl border border-white/50 shadow-lg floating-element">
+                        <div class="flex -space-x-3">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="Manager">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Architect">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="Contractor">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-brand-600 text-white flex items-center justify-center text-xs font-bold shadow-sm">+12</div>
+                        </div>
+                        <p class="text-[10px] font-semibold text-gray-700 uppercase tracking-wide">Elite Contracting Team</p>
+                    </div>
+                </div>
+
+                <!-- Bottom Right Row -->
+                <div class="flex flex-col md:flex-row items-stretch justify-between gap-4 md:gap-6 hero-anim md:h-[180px]">
+                    <!-- Expertise Tag Container -->
+                    <div class="flex-grow bg-white rounded-[2rem] border border-gray-100 shadow-soft p-6 md:p-8 flex flex-col justify-center relative overflow-hidden group">
+                        <div class="absolute right-0 bottom-0 text-brand-50 text-8xl opacity-50 transform translate-x-4 translate-y-4 pointer-events-none group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-3 md:group-hover:bg-brand-600 md:group-hover:text-white transition-colors duration-300">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="font-display font-semibold text-gray-900 text-lg mb-1">Licensed & Bonded</h4>
+                        <p class="text-xs text-gray-500 font-medium relative z-10 max-w-[80%]">Fully insured for commercial and luxury residential projects.</p>
+                    </div>
+                    
+                    <!-- Managed Stat Card -->
+                    <div class="w-full md:w-[280px] bg-gradient-to-br from-brand-400 to-[#5879f5] rounded-[2rem] p-6 md:p-8 text-white flex flex-col justify-between shadow-card hover-trigger transform transition-transform hover:-translate-y-1 relative overflow-hidden h-[180px] md:h-auto">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                        <p class="text-brand-50 text-xs sm:text-sm leading-relaxed font-medium z-10">Total premium commercial and residential properties managed.</p>
+                        <h3 class="font-display text-4xl sm:text-5xl font-semibold mt-4 z-10"><span class="counter" data-target="500">0</span><span class="text-xl sm:text-2xl font-normal ml-1 text-brand-100">+</span></h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services Bento Grid -->
+    <section id="services" class="py-16 md:py-24 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto scroll-mt-20 md:scroll-mt-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 reveal-up gap-4 md:gap-6">
+            <div>
+                <div class="inline-flex items-center justify-center border border-gray-200 rounded-full px-4 md:px-5 py-1.5 mb-4 md:mb-6 text-[10px] md:text-xs font-semibold text-gray-500 tracking-wide bg-white shadow-sm">
+                    <i class="fa-solid fa-layer-group text-gray-400 mr-2"></i> Core Competencies
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-gray-900 leading-tight">Your Vision,<br>Our Craft.</h2>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed font-medium max-w-md pb-0 md:pb-2">
+                We combine industry-leading techniques with a commitment to reliability, serving the unique needs of contractors, homeowners, and facility managers.
+            </p>
+        </div>
+
+        <!-- Dense, Fully Packed Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            
+            <!-- Card 1: Premium Cleaning (Large, Image Background) -->
+            <a href="#contact" class="lg:col-span-2 md:col-span-2 relative rounded-[2rem] overflow-hidden reveal-up h-72 md:h-80 shadow-soft group hover-trigger block cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Premium Cleaning" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent"></div>
+                <div class="absolute bottom-6 md:bottom-8 left-6 md:left-8 right-6 md:right-8 z-10 flex justify-between items-end">
+                    <div>
+                        <div class="w-10 h-10 md:w-12 md:h-12 bg-brand-600 rounded-full flex items-center justify-center text-white mb-3 md:mb-4 shadow-lg transform group-hover:rotate-12 transition-transform">
+                            <i class="fa-solid fa-sparkles text-sm md:text-base"></i>
+                        </div>
+                        <h3 class="font-display text-xl md:text-2xl font-semibold text-white mb-2">Premium Cleaning</h3>
+                        <p class="text-gray-300 text-xs md:text-sm max-w-sm">Specialized care for residential and commercial spaces, ensuring a spotless environment.</p>
+                    </div>
+                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center border border-white/30 transform translate-x-2 md:translate-x-4 opacity-100 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100 transition-all duration-300 shrink-0">
+                        <i class="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: Sq Ft Stat (Tall Blue Card) -->
+            <div class="lg:col-span-1 md:col-span-1 bg-gradient-to-br from-brand-400 to-[#5879f5] rounded-[2rem] p-6 md:p-8 text-white shadow-card hover-trigger transform transition-transform hover:-translate-y-1 reveal-up flex flex-col justify-between h-64 md:h-auto">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-white/20 rounded-full flex items-center justify-center text-white backdrop-blur-md mb-4 md:mb-6 animate-pulse">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+                <div>
+                    <p class="text-brand-50 text-[10px] md:text-xs leading-relaxed font-medium mb-2 opacity-90 uppercase tracking-widest">Total Area Restored</p>
+                    <h3 class="font-display text-4xl md:text-5xl font-semibold"><span class="counter" data-target="10">0</span>k<span class="text-xl md:text-2xl font-normal ml-1 text-brand-100">+</span></h3>
+                    <p class="text-brand-100 text-xs md:text-sm mt-3 leading-relaxed">Square feet of luxury flooring, facades, and interiors properly maintained.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Expert Renovation (White Card with Blueprint Graphic) -->
+            <a href="#contact" class="lg:col-span-1 md:col-span-1 lg:row-span-2 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 reveal-up hover-trigger flex flex-col group cursor-pointer h-[22rem] md:h-auto">
+                <h3 class="font-display text-lg md:text-xl font-semibold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Expert Renovation & Design</h3>
+                <p class="text-gray-500 text-xs md:text-sm leading-relaxed mb-6">Transforming interiors with high-end craftsmanship, focusing on modern aesthetics and structural integrity from demolition to final paint.</p>
+                
+                <!-- Blueprint / Architecture Graphic -->
+                <div class="mt-auto bg-gray-900 rounded-2xl p-4 md:p-5 relative overflow-hidden flex-grow flex flex-col justify-end min-h-[140px] md:min-h-[160px] group-hover:shadow-[0_0_30px_rgba(74,108,244,0.3)] transition-shadow duration-500">
+                    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(#4a6cf4 1px, transparent 1px), linear-gradient(90deg, #4a6cf4 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    <div class="absolute top-4 right-4 text-brand-500/30 text-3xl md:text-4xl">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <div class="relative z-10 flex items-center justify-between border-t border-gray-700 pt-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-compass-drafting text-brand-400 text-sm"></i>
+                            <span class="text-[10px] md:text-xs font-medium text-white">Project Phase</span>
+                        </div>
+                        <span class="text-[9px] md:text-[10px] bg-brand-600 text-white px-2 py-1 rounded">Execution</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 4: Exterior Care (Wide white card) -->
+            <a href="#contact" class="lg:col-span-2 md:col-span-2 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 reveal-up hover-trigger flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-8 group cursor-pointer">
+                <div class="flex-grow">
+                    <div class="w-10 h-10 bg-brand-50 rounded-full flex items-center justify-center text-brand-600 mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </div>
+                    <h3 class="font-display text-lg md:text-xl font-semibold text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Specialized Exterior Care</h3>
+                    <p class="text-gray-500 text-xs md:text-sm leading-relaxed">From professional high-rise window cleaning to facade pressure washing and landscaping maintenance, we preserve the curb appeal and value.</p>
+                </div>
+                <!-- Mini Photo grid to fill right side -->
+                <div class="w-full sm:w-40 md:w-48 h-32 sm:h-28 md:h-32 grid grid-cols-2 gap-2 flex-shrink-0">
+                    <div class="overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Exterior 1"></div>
+                    <div class="overflow-hidden rounded-xl"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 delay-100" alt="Exterior 2"></div>
+                </div>
+            </a>
+
+            <!-- Card 5: Dedicated Manager Badge (Small square) -->
+            <div class="lg:col-span-1 md:col-span-1 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 reveal-up text-center flex flex-col items-center justify-center hover-trigger transform transition-transform md:hover:-translate-y-1">
+                <div class="relative mb-3 md:mb-4">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80" alt="Dedicated Manager" class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border-4 border-brand-50 shadow-sm relative z-10">
+                    <span class="absolute bottom-0 right-0 w-3 h-3 md:w-4 md:h-4 bg-green-500 border-2 border-white rounded-full z-20"></span>
+                </div>
+                <h4 class="font-display font-semibold text-gray-900 text-sm">Dedicated Project Manager</h4>
+                <p class="text-[10px] md:text-xs text-gray-500 mt-1 md:mt-2">1-on-1 support for every client.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works / Process Section -->
+    <section id="process" class="py-16 md:py-20 bg-brand-50/50 border-y border-gray-100 scroll-mt-20">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+            <div class="text-center mb-12 md:mb-16 reveal-up">
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-gray-900 mb-4">Our Streamlined Process</h2>
+                <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto">We've perfected our workflow to minimize disruption to your business or home while maximizing the quality of our output.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative process-grid">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-10 transform -translate-y-1/2">
+                    <div class="h-full bg-brand-600 w-0 progress-line"></div>
+                </div>
+                
+                <!-- Step 1 -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-soft border border-gray-100 reveal-up hover-trigger text-center relative transform transition-transform md:hover:-translate-y-2 group cursor-default">
+                    <div class="w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-5 md:mb-6 shadow-lg shadow-brand-600/30 md:group-hover:scale-110 transition-transform"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <h3 class="font-display font-semibold text-lg text-gray-900 mb-2 md:mb-3">Consultation & Quote</h3>
+                    <p class="text-gray-500 text-xs md:text-sm leading-relaxed">We assess your property on-site, understand your exact requirements, and provide a transparent, comprehensive service proposal.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-soft border border-gray-100 reveal-up hover-trigger text-center relative transform transition-transform md:hover:-translate-y-2 group cursor-default">
+                    <div class="w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-5 md:mb-6 shadow-lg shadow-brand-600/30 md:group-hover:scale-110 transition-transform"><i class="fa-solid fa-helmet-safety"></i></div>
+                    <h3 class="font-display font-semibold text-lg text-gray-900 mb-2 md:mb-3">Expert Execution</h3>
+                    <p class="text-gray-500 text-xs md:text-sm leading-relaxed">Our vetted, fully-insured team arrives on schedule. We utilize commercial-grade equipment and sustainable materials to execute the plan.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-soft border border-gray-100 reveal-up hover-trigger text-center relative transform transition-transform md:hover:-translate-y-2 group cursor-default">
+                    <div class="w-12 h-12 bg-brand-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-5 md:mb-6 shadow-lg shadow-brand-600/30 md:group-hover:scale-110 transition-transform"><i class="fa-solid fa-check-double"></i></div>
+                    <h3 class="font-display font-semibold text-lg text-gray-900 mb-2 md:mb-3">Final Walkthrough</h3>
+                    <p class="text-gray-500 text-xs md:text-sm leading-relaxed">We don't leave until you are 100% satisfied. We conduct a rigorous quality check and provide you with detailed completion reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Portfolio Section -->
+    <section id="portfolio" class="py-16 md:py-24 px-0 lg:px-10 max-w-[1400px] mx-auto scroll-mt-20 overflow-hidden">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 md:mb-12 reveal-up px-6 lg:px-0">
+            <div>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-gray-900 mb-2">Trusted by the Best</h2>
+                <p class="text-gray-500 text-sm">See what our premium clients have to say about our work.</p>
+            </div>
+            <!-- Hidden on mobile, users will naturally horizontal scroll/swipe -->
+            <div class="hidden md:flex gap-3 mt-6 md:mt-0">
+                <button onclick="document.getElementById('testimonial-slider').scrollBy({left: -350, behavior: 'smooth'})" class="hover-trigger w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-brand-50 hover:text-brand-600 transition-colors hover:border-brand-200"><i class="fa-solid fa-arrow-left"></i></button>
+                <button onclick="document.getElementById('testimonial-slider').scrollBy({left: 350, behavior: 'smooth'})" class="hover-trigger w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition-colors shadow-md shadow-brand-600/30 hover:scale-105"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Slider Container with mobile bleeds -->
+        <div id="testimonial-slider" class="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-8 pt-4 px-6 lg:px-0 scroll-smooth">
+            <!-- Review 1 -->
+            <div class="w-[85vw] sm:w-[350px] md:min-w-[400px] shrink-0 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 hover-trigger transform transition-transform md:hover:-translate-y-2 snap-center">
+                <div class="flex text-yellow-400 text-xs md:text-sm mb-5 md:mb-6 gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-6 md:mb-8">"Elevate handled the post-construction cleanup and ongoing maintenance for our new corporate headquarters. Their attention to detail is unmatched in the industry. The best partners we've had."</p>
+                <div class="flex items-center gap-3 md:gap-4 mt-auto">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Client" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-display font-semibold text-gray-900 text-xs md:text-sm">Marcus Vance</h4>
+                        <p class="text-[10px] md:text-xs text-gray-500">Director of Operations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="w-[85vw] sm:w-[350px] md:min-w-[400px] shrink-0 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 hover-trigger transform transition-transform md:hover:-translate-y-2 snap-center">
+                <div class="flex text-yellow-400 text-xs md:text-sm mb-5 md:mb-6 gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-6 md:mb-8">"We hired them for a full lobby renovation and facade cleaning. The project was completed on time, exactly on budget, and the results are stunning. Highly recommended to any property manager."</p>
+                <div class="flex items-center gap-3 md:gap-4 mt-auto">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Client" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-display font-semibold text-gray-900 text-xs md:text-sm">Sarah Jenkins</h4>
+                        <p class="text-[10px] md:text-xs text-gray-500">Property Manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="w-[85vw] sm:w-[350px] md:min-w-[400px] shrink-0 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 hover-trigger transform transition-transform md:hover:-translate-y-2 snap-center">
+                <div class="flex text-yellow-400 text-xs md:text-sm mb-5 md:mb-6 gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-6 md:mb-8">"Finding a reliable contractor who respects your property is hard. Elevate's team was professional, quiet, and left our luxury residential complex absolutely immaculate. Truly elite service."</p>
+                <div class="flex items-center gap-3 md:gap-4 mt-auto">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt="Client" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-display font-semibold text-gray-900 text-xs md:text-sm">David Chen</h4>
+                        <p class="text-[10px] md:text-xs text-gray-500">HOA President</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Review 4 (To make scrolling obvious) -->
+            <div class="w-[85vw] sm:w-[350px] md:min-w-[400px] shrink-0 bg-white rounded-[2rem] p-6 md:p-8 shadow-soft border border-gray-100 hover-trigger transform transition-transform md:hover:-translate-y-2 snap-center">
+                <div class="flex text-yellow-400 text-xs md:text-sm mb-5 md:mb-6 gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="text-gray-600 text-xs md:text-sm leading-relaxed mb-6 md:mb-8">"Their deep cleaning service before our building's grand opening saved us. They worked overnight and brought the marble floors back to a mirror finish. Will use again for sure."</p>
+                <div class="flex items-center gap-3 md:gap-4 mt-auto">
+                    <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=100&q=80" alt="Client" class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-display font-semibold text-gray-900 text-xs md:text-sm">Elena Rodriguez</h4>
+                        <p class="text-[10px] md:text-xs text-gray-500">Commercial Broker</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Lead Capture Form Section -->
+    <section id="contact" class="py-8 md:py-10 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto mb-16 md:mb-20 scroll-mt-24">
+        <div class="bg-gradient-to-br from-brand-900 to-[#12193b] rounded-[2.5rem] md:rounded-[3rem] p-6 sm:p-10 lg:p-16 relative overflow-hidden shadow-2xl reveal-up">
+            <!-- Background Decorations -->
+            <div class="absolute top-0 right-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-brand-600/20 rounded-full blur-[80px] md:blur-[100px] pointer-events-none transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-[300px] md:w-[400px] h-[300px] md:h-[400px] bg-brand-400/10 rounded-full blur-[60px] md:blur-[80px] pointer-events-none transform -translate-x-1/2 translate-y-1/2"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 relative z-10 items-center">
+                
+                <!-- Text / Contact Info -->
+                <div class="text-white">
+                    <div class="inline-flex items-center justify-center border border-brand-500/30 rounded-full px-4 py-1.5 mb-5 md:mb-6 text-[10px] md:text-xs font-semibold text-brand-300 tracking-wide bg-brand-800/50 backdrop-blur-sm">
+                        <i class="fa-solid fa-bolt text-brand-400 mr-2"></i> Fast Response Time
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold mb-4 md:mb-6 leading-tight">Ready to Elevate<br>Your Property?</h2>
+                    <p class="text-brand-100 text-sm md:text-lg leading-relaxed mb-8 md:mb-10 max-w-md opacity-90">
+                        Inquire today for a custom service plan. Whether it's a one-off renovation or a yearly maintenance contract, our experts are ready.
+                    </p>
+                    
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="flex items-center gap-4 group cursor-pointer hover-trigger">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-brand-300 group-hover:bg-brand-600 group-hover:text-white transition-colors shrink-0">
+                                <i class="fa-solid fa-phone text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] md:text-xs text-brand-300 uppercase tracking-wider font-semibold">Call Us Directly</p>
+                                <p class="text-base md:text-lg font-medium text-white">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group cursor-pointer hover-trigger">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-brand-300 group-hover:bg-brand-600 group-hover:text-white transition-colors shrink-0">
+                                <i class="fa-solid fa-envelope text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] md:text-xs text-brand-300 uppercase tracking-wider font-semibold">Email Us</p>
+                                <p class="text-base md:text-lg font-medium text-white break-all">hello@elevateproperty.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glassmorphism Form -->
+                <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[1.5rem] md:rounded-[2rem] p-6 sm:p-8 md:p-10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] hover-trigger">
+                    <form onsubmit="event.preventDefault();" class="space-y-4 md:space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+                            <div>
+                                <label class="block text-[10px] md:text-xs font-semibold text-brand-200 uppercase tracking-wider mb-1.5 md:mb-2">First Name</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm md:text-base text-white placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:bg-white/10 transition-all" placeholder="John" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] md:text-xs font-semibold text-brand-200 uppercase tracking-wider mb-1.5 md:mb-2">Last Name</label>
+                                <input type="text" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm md:text-base text-white placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:bg-white/10 transition-all" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-semibold text-brand-200 uppercase tracking-wider mb-1.5 md:mb-2">Email Address</label>
+                            <input type="email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm md:text-base text-white placeholder-gray-400 focus:outline-none focus:border-brand-400 focus:bg-white/10 transition-all" placeholder="john@company.com" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-[10px] md:text-xs font-semibold text-brand-200 uppercase tracking-wider mb-1.5 md:mb-2">Service Needed</label>
+                            <div class="relative">
+                                <select class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm md:text-base text-white focus:outline-none focus:border-brand-400 focus:bg-white/10 transition-all appearance-none cursor-pointer">
+                                    <option value="" disabled selected class="text-gray-900">Select a service...</option>
+                                    <option value="cleaning" class="text-gray-900">Commercial Cleaning</option>
+                                    <option value="renovation" class="text-gray-900">Property Renovation</option>
+                                    <option value="exterior" class="text-gray-900">Exterior Maintenance</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-brand-300 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="magnetic-btn w-full bg-brand-600 text-white rounded-xl py-3.5 md:py-4 text-sm md:text-base font-semibold hover:bg-brand-500 transition-colors shadow-lg shadow-brand-600/30 mt-2 md:mt-4 flex justify-center items-center gap-2 group">
+                            Request Custom Quote <i class="fa-solid fa-arrow-right transform md:group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Footer Area -->
+    <footer class="border-t border-gray-200 pt-12 md:pt-16 pb-8 bg-white relative z-10">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16">
+                <!-- Brand Col -->
+                <div>
+                    <a href="#" class="flex items-center gap-2 hover-trigger group mb-6 inline-flex">
+                        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center transform md:group-hover:-rotate-12 transition-transform duration-300">
+                            <i class="fa-solid fa-building text-white text-sm"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl md:text-2xl tracking-tight text-gray-900">Elevate<span class="text-brand-600">.</span></span>
+                    </a>
+                    <p class="text-gray-500 text-xs md:text-sm leading-relaxed mb-6">Setting the standard for premium property maintenance, commercial cleaning, and expert renovation services across the coast.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition-all hover-trigger transform md:hover:-translate-y-1"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition-all hover-trigger transform md:hover:-translate-y-1"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 hover:bg-brand-600 hover:text-white transition-all hover-trigger transform md:hover:-translate-y-1"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Col 1 -->
+                <div>
+                    <h4 class="font-display font-semibold text-gray-900 mb-4 md:mb-6">Services</h4>
+                    <ul class="space-y-3 md:space-y-4">
+                        <li><a href="#services" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Commercial Cleaning</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Luxury Residential</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Property Renovation</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Exterior & Facade Care</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Col 2 -->
+                <div>
+                    <h4 class="font-display font-semibold text-gray-900 mb-4 md:mb-6">Company</h4>
+                    <ul class="space-y-3 md:space-y-4">
+                        <li><a href="#process" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Our Process</a></li>
+                        <li><a href="#portfolio" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Project Portfolio</a></li>
+                        <li><a href="#contact" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Careers</a></li>
+                        <li><a href="#contact" class="text-gray-500 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger inline-block">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Col -->
+                <div>
+                    <h4 class="font-display font-semibold text-gray-900 mb-4 md:mb-6">Office Locations</h4>
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="group">
+                            <p class="text-gray-900 text-xs md:text-sm font-semibold mb-1 group-hover:text-brand-600 transition-colors">Austin Headquarters</p>
+                            <p class="text-gray-500 text-xs md:text-sm leading-relaxed">100 Premium Way, Suite 400<br>Austin, TX 78701</p>
+                        </div>
+                        <div class="group">
+                            <p class="text-gray-900 text-xs md:text-sm font-semibold mb-1 group-hover:text-brand-600 transition-colors">Miami Office</p>
+                            <p class="text-gray-500 text-xs md:text-sm leading-relaxed">450 Ocean Drive, Floor 12<br>Miami, FL 33139</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-6 md:pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-xs md:text-sm font-medium">© 2026 Elevate Property Services. All rights reserved.</p>
+                <div class="flex gap-4 md:gap-6">
+                    <a href="#" class="text-gray-400 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-brand-600 text-xs md:text-sm transition-colors hover-trigger">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Animations Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden-menu');
+                mobileMenu.classList.add('active-menu');
+                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.remove('active-menu');
+                mobileMenu.classList.add('hidden-menu');
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Custom Cursor Logic (Only initialized on pointer:fine devices)
+        if (window.matchMedia("(pointer: fine)").matches) {
+            const cursorDot = document.querySelector('.custom-cursor-dot');
+            const cursorOutline = document.querySelector('.custom-cursor-outline');
+            const hoverTriggers = document.querySelectorAll('.hover-trigger, a, button, input, select');
+
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 300, fill: "forwards" });
+            });
+
+            hoverTriggers.forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                trigger.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+
+            // Magnetic Buttons Logic
+            const magneticBtns = document.querySelectorAll('.magnetic-btn');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const h = rect.width / 2;
+                    const w = rect.height / 2;
+                    const x = e.clientX - rect.left - h;
+                    const y = e.clientY - rect.top - w;
+                    
+                    gsap.to(btn, {
+                        x: x * 0.3,
+                        y: y * 0.3,
+                        duration: 0.4,
+                        ease: "power2.out"
+                    });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
+                });
+            });
+        }
+
+        // Hero Load Animations
+        const tl = gsap.timeline();
+        tl.from(".hero-anim", {
+            y: 40,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "expo.out",
+            delay: 0.1
+        });
+
+        // Scroll Reveal Staggers
+        gsap.utils.toArray('.reveal-up').forEach((element) => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                scale: 0.98,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+        });
+
+        // Number Counters
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            ScrollTrigger.create({
+                trigger: counter,
+                start: "top 90%",
+                once: true,
+                onEnter: () => {
+                    const target = +counter.getAttribute('data-target');
+                    gsap.to(counter, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: "power2.out"
+                    });
+                }
+            });
+        });
+
+        // Process Progress Line Animation (Desktop Only)
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            ScrollTrigger.create({
+                trigger: ".process-grid",
+                start: "top center",
+                end: "bottom center",
+                scrub: 1,
+                animation: gsap.to(".progress-line", { width: "100%", ease: "none" })
+            });
+        }
+
+        // Parallax Background elements
+        gsap.to(".parallax-bg", {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "body",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // Navbar blur and shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+    </script>
+</body>
+</html>
